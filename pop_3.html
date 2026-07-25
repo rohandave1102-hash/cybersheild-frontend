@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield Web Scanner</title>
+<link rel="stylesheet" href="popup.css">
+<!-- 🌐 ADDED FONT AWESOME LIBRARY FOR LOGO AND BUTTON ICONS SUPPORT -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+    .input-box {
+        width: 100%;
+        padding: 12px;
+        margin: 15px 0 5px 0;
+        border: 2px solid rgba(255,255,255,0.1);
+        border-radius: 12px;
+        background: rgba(255,255,255,0.05);
+        color: #fff;
+        font-size: 15px;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+    .input-box:focus { 
+        border-color: #00ffc8; 
+    }
+    .checks li {
+        list-style-type: none;
+        margin-bottom: 8px;
+    }
+    
+    /* 🎨 GLOW EFFECT TRANSFERRED TO THE NEW USER SHIELD LOGO ELEMENT */
+    .logo {
+        font-size: 65px;
+        color: #00ffc8;
+        margin: 0 auto 10px auto;
+        display: block;
+        text-align: center;
+        animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+        from { filter: drop-shadow(0 0 4px #00ffc8); text-shadow: 0 0 10px #00ffc8; }
+        to { filter: drop-shadow(0 0 14px #00ffc8); text-shadow: 0 0 25px #00ffc8; }
+    }
+</style>
+</head>
+<body>
+
+<!-- 🔒 CONTAINER PRESERVED AS DIV TO BAN REFRESHES -->
+<div class="container">
+
+    <div class="header">
+        <!-- 🔄 REPLACED SVG WITH INTEGRATED FONT AWESOME USER-SHIELD SHADOW ICON -->
+        <i class="fas fa-user-shield logo"></i>
+        <h1>CyberShield</h1>
+        <p>AI Powered Phishing Detector</p>
+    </div>
+
+    <div class="website-card">
+        <h3><i class="fas fa-globe"></i> Target Link Input</h3>
+        <!-- 🔒 FORCE INPUT TYPE TO BUTTON (NEVER SUBMIT) -->
+        <input type="text" id="urlInput" class="input-box" placeholder="Paste link here (e.g., http://secure-login-paypal.net)">
+    </div>
+
+    <!-- 🔒 EXPLICITLY SET TYPE="BUTTON" TO STOP BROWSER FORM SUBMISSIONS -->
+    <button type="button" id="scanBtn">
+        <i class="fas fa-search"></i> Scan Website
+    </button>
+
+    <div class="loader" id="loader" style="display:none;">
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="result-card">
+        <h2 id="status">Waiting For Scan...</h2>
+
+        <div class="trust">
+            <h3>Trust Score</h3>
+            <div class="circle">
+                <span id="score">0%</span>
+            </div>
+        </div>
+
+        <div class="risk">
+            <h3>Risk Level</h3>
+            <p id="risk">Unknown</p>
+        </div>
+
+        <div class="checks">
+            <h3>Security Checks</h3>
+            <ul id="checks">
+                <li>• Paste a link and click Scan</li>
+            </ul>
+        </div>
+    </div>
+
+    <button type="button" id="historyBtn">
+        <i class="fas fa-history"></i> View Scan History
+    </button>
+
+    <div id="historyBox" style="display:none;">
+        <h3>Recent Scans</h3>
+        <ul id="historyList">
+            <li>No Scan History</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        CyberShield © 2026
+    </div>
+
+</div>
+
+<script src="popup.js"></script>
+
+</body>
+</html>

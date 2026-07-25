@@ -1,0 +1,156 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+    color:#fff;
+    width:400px;
+    min-height:650px;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container{
+    width: 380px;
+    max-width: 380px;
+    padding:20px;
+    margin: 0 auto;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo{
+    font-size:65px;
+    color:#00ffc8;
+    margin-bottom:10px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #00ffc8;
+    }
+    to{
+        text-shadow:0 0 25px #00ffc8;
+    }
+}
+
+.header h1{
+    font-size:28px;
+}
+
+.header p{
+    color:#9ca3af;
+    margin-top:5px;
+}
+
+.website-card,
+.result-card,
+#historyBox{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:18px;
+    padding:15px;
+    margin-top:18px;
+    backdrop-filter:blur(15px);
+}
+
+.website-card p{
+    margin-top:8px;
+    word-break:break-word;
+    color:#00ffc8;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:18px;
+    border:none;
+    border-radius:12px;
+    background:#00c896;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#00a87d;
+    transform:scale(1.02);
+}
+
+.loader{
+    margin-top:20px;
+}
+
+.progress{
+    width:100%;
+    height:12px;
+    background:#2b3444;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#00ff99,#00bfff);
+    transition:width 1s;
+}
+
+.trust{
+    margin-top:20px;
+    text-align:center;
+}
+
+.circle{
+    width:120px;
+    height:120px;
+    margin:15px auto;
+    border:8px solid #00ffc8;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:bold;
+    box-shadow:0 0 20px rgba(0,255,200,.4);
+}
+
+.risk,
+.checks{
+    margin-top:20px;
+}
+
+.checks ul{
+    margin-top:10px;
+    padding-left:20px;
+}
+
+.checks li{
+    margin-bottom:8px;
+}
+
+#historyBox{
+    display:none;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#9ca3af;
+    font-size:12px;
+}
