@@ -1,4 +1,4 @@
-const CLOUD_API_URL = "https://cybershield-backend-api.onrender.com";
+const CLOUD_API_URL = "https://cybersheild-backend-api.onrender.com";
 
 let scanHistory = [];
 
